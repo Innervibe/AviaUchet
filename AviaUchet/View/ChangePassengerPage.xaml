@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AviaUchet.Views.ChangePassengerPage"
+             Title="Редактирование">
+
+    <ScrollView Padding="16"
+                BackgroundColor="{AppThemeBinding Light={StaticResource PageBackground}, Dark={StaticResource OffBlack}}">
+        <VerticalStackLayout Spacing="14">
+
+            <!-- Заголовок -->
+            <Frame CornerRadius="12" BackgroundColor="{StaticResource Primary}" 
+                   Padding="16" HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="✏ Редактирование" FontSize="22" 
+                           FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="{Binding PassengerId, StringFormat='Пассажир #{0}'}"
+                           FontSize="13" TextColor="#D4EDCC"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Форма -->
+            <Frame CornerRadius="12" Padding="16" BackgroundColor="White" 
+                   BorderColor="{StaticResource Gray100}" HasShadow="True">
+                <VerticalStackLayout Spacing="14">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="👤 ФИО пассажира" FontAttributes="Bold" 
+                               TextColor="{StaticResource PrimaryDark}"/>
+                        <Entry Placeholder="Введите ФИО" Text="{Binding Name}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="✈ Номер рейса" FontAttributes="Bold" 
+                               TextColor="{StaticResource PrimaryDark}"/>
+                        <Entry Placeholder="S7-1234" Text="{Binding FlightNumber}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="💺 Номер места" FontAttributes="Bold" 
+                               TextColor="{StaticResource PrimaryDark}"/>
+                        <Entry Placeholder="12A" Text="{Binding SeatNumber}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="🎫 Класс обслуживания" FontAttributes="Bold" 
+                               TextColor="{StaticResource PrimaryDark}"/>
+                        <Picker ItemsSource="{Binding ServiceClassOptions}"
+                                SelectedItem="{Binding ServiceClass}"
+                                Title="Выберите класс"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="📅 Дата рейса" FontAttributes="Bold" 
+                               TextColor="{StaticResource PrimaryDark}"/>
+                        <DatePicker Date="{Binding FlightDate}"/>
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding HasBaggage}"/>
+                        <Label Text="🧳 Есть багаж" VerticalOptions="Center"
+                               TextColor="{StaticResource PrimaryDark}"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding IsBoarded}"/>
+                        <Label Text="✅ Пассажир на борту" VerticalOptions="Center"
+                               TextColor="{StaticResource PrimaryDark}"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Кнопки -->
+            <Button Text="💾 Сохранить изменения"
+                    Command="{Binding SaveChangesCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" FontAttributes="Bold"
+                    CornerRadius="12" HeightRequest="50"/>
+
+            <Button Text="🗑 Удалить пассажира"
+                    Command="{Binding DeletePassengerCommand}"
+                    BackgroundColor="{StaticResource DangerColor}"
+                    TextColor="White"
+                    CornerRadius="12"/>
+
+            <Button Text="← Отмена"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{StaticResource Gray400}"
+                    TextColor="White"
+                    CornerRadius="12"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

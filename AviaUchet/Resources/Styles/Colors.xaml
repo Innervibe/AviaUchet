@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- S7 Airlines Color Palette -->
+    <Color x:Key="Primary">#6BBE3B</Color>
+    <!-- Основной зелёный S7 -->
+    <Color x:Key="PrimaryDark">#4A9B2B</Color>
+    <!-- Тёмный зелёный -->
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <!-- Текст на тёмном фоне -->
+    <Color x:Key="Secondary">#D4EDCC</Color>
+    <!-- Светло-салатовый -->
+    <Color x:Key="SecondaryDarkText">#6BBE3B</Color>
+    <!-- Зелёный текст в тёмной теме -->
+    <Color x:Key="Tertiary">#2E7D17</Color>
+    <!-- Глубокий зелёный -->
+    <Color x:Key="Accent">#A8E063</Color>
+    <!-- Яркий салатовый акцент -->
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">#1A1A1A</Color>
+    <Color x:Key="Magenta">#6BBE3B</Color>
+    <!-- Заменяем Magenta на зелёный -->
+    <Color x:Key="MidnightBlue">#1B5E20</Color>
+    <!-- Тёмно-зелёный вместо синего -->
+    <Color x:Key="OffBlack">#1A2E1A</Color>
+    <!-- Тёмный фон с зелёным оттенком -->
+
+    <!-- Backgrounds -->
+    <Color x:Key="PageBackground">#F5FAF3</Color>
+    <!-- Очень светлый зелёный фон -->
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="CardBackgroundDark">#2A3A2A</Color>
+    <Color x:Key="HeaderBackground">#6BBE3B</Color>
+
+    <!-- Status Colors -->
+    <Color x:Key="SuccessColor">#4CAF50</Color>
+    <!-- На борту -->
+    <Color x:Key="WarningColor">#FF9800</Color>
+    <!-- Ожидают -->
+    <Color x:Key="DangerColor">#E53935</Color>
+    <!-- Удаление/Отмена -->
+    <Color x:Key="InfoColor">#29B6F6</Color>
+    <!-- Информация -->
+
+    <!-- Grays -->
+    <Color x:Key="Gray100">#E8F0E6</Color>
+    <!-- С зелёным оттенком -->
+    <Color x:Key="Gray200">#C8D6C6</Color>
+    <Color x:Key="Gray300">#A8B8A6</Color>
+    <Color x:Key="Gray400">#8A9A88</Color>
+    <Color x:Key="Gray500">#6B7D69</Color>
+    <Color x:Key="Gray600">#4A5A48</Color>
+    <Color x:Key="Gray900">#2A3A28</Color>
+    <Color x:Key="Gray950">#1A2A18</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+</ResourceDictionary>

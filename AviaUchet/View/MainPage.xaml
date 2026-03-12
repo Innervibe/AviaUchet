@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AviaUchet.ViewModels"
+             x:Class="AviaUchet.Views.MainPage"
+             Title="Пассажиры">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainPageViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *, Auto" Padding="16" RowSpacing="10"
+          BackgroundColor="{AppThemeBinding Light={StaticResource PageBackground}, Dark={StaticResource OffBlack}}">
+
+        <!-- ===== Статистика ===== -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, *, *" ColumnSpacing="8">
+            <Frame Grid.Column="0" BackgroundColor="{StaticResource Primary}" 
+                   CornerRadius="12" Padding="10" HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                    <Label Text="{Binding TotalCount}" FontSize="22" FontAttributes="Bold" 
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Всего" FontSize="11" TextColor="#D4EDCC" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Grid.Column="1" BackgroundColor="{StaticResource SuccessColor}" 
+                   CornerRadius="12" Padding="10" HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                    <Label Text="{Binding BoardedCount}" FontSize="22" FontAttributes="Bold" 
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="На борту" FontSize="11" TextColor="#C8E6C9" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Grid.Column="2" BackgroundColor="{StaticResource WarningColor}" 
+                   CornerRadius="12" Padding="10" HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                    <Label Text="{Binding WaitingCount}" FontSize="22" FontAttributes="Bold" 
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Ожидают" FontSize="11" TextColor="#FFE0B2" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!-- ===== Поиск ===== -->
+        <Frame Grid.Row="1" CornerRadius="12" Padding="4,0" BackgroundColor="White" 
+               BorderColor="{StaticResource Gray200}" HasShadow="False">
+            <SearchBar Placeholder="Поиск по имени, рейсу, месту..."
+                       Text="{Binding SearchPassengerString}"
+                       BackgroundColor="Transparent"/>
+        </Frame>
+
+        <!-- ===== Переключатель фильтров ===== -->
+        <Frame Grid.Row="2" CornerRadius="12" Padding="12,8" BackgroundColor="White" 
+               BorderColor="{StaticResource Gray200}" HasShadow="False">
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                <Label Text="Фильтры и сортировка" VerticalOptions="Center" 
+                       FontSize="15" FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryDark}"/>
+                <Switch Grid.Column="1" IsToggled="{Binding IsUsingFilter}"/>
+            </Grid>
+        </Frame>
+
+        <!-- ===== Панель фильтров ===== -->
+        <ScrollView Grid.Row="3" IsVisible="{Binding IsEnabledForFilters}" 
+                    Orientation="Vertical" MaximumHeightRequest="300">
+            <Frame CornerRadius="12" Padding="14" BackgroundColor="White" 
+                   BorderColor="{StaticResource Secondary}" HasShadow="True">
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Фильтр по статусу -->
+                    <Label Text="Статус посадки" FontAttributes="Bold" FontSize="13" 
+                           TextColor="{StaticResource PrimaryDark}"/>
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Все"
+                                Command="{Binding FilterAllCommand}"
+                                BackgroundColor="{StaticResource Gray400}"
+                                TextColor="White"
+                                FontSize="12" Padding="10,6" CornerRadius="16"
+                                HeightRequest="34"/>
+                        <Button Text="На борту"
+                                Command="{Binding FilterBoardedCommand}"
+                                BackgroundColor="{StaticResource SuccessColor}"
+                                TextColor="White"
+                                FontSize="12" Padding="10,6" CornerRadius="16"
+                                HeightRequest="34"/>
+                        <Button Text="Ожидают"
+                                Command="{Binding FilterNotBoardedCommand}"
+                                BackgroundColor="{StaticResource WarningColor}"
+                                TextColor="White"
+                                FontSize="12" Padding="10,6" CornerRadius="16"
+                                HeightRequest="34"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+                    <!-- Класс обслуживания -->
+                    <Label Text="Класс обслуживания" FontAttributes="Bold" FontSize="13" 
+                           TextColor="{StaticResource PrimaryDark}"/>
+                    <Picker ItemsSource="{Binding ServiceClassOptions}"
+                            SelectedItem="{Binding SelectedServiceClass}"
+                            Title="Выберите класс"/>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+                    <!-- Багаж -->
+                    <Label Text="Багаж" FontAttributes="Bold" FontSize="13" 
+                           TextColor="{StaticResource PrimaryDark}"/>
+                    <Picker ItemsSource="{Binding BaggageOptions}"
+                            SelectedItem="{Binding BaggageFilter}"
+                            Title="Наличие багажа"/>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+                    <!-- Фильтр по дате -->
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="Фильтр по дате рейса" FontAttributes="Bold" FontSize="13" 
+                               TextColor="{StaticResource PrimaryDark}" VerticalOptions="Center"/>
+                        <Switch Grid.Column="1" IsToggled="{Binding IsDateFilterEnabled}"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8" 
+                          IsVisible="{Binding IsDateFilterEnabled}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="От:" FontSize="11" TextColor="{StaticResource Gray500}"/>
+                            <DatePicker Date="{Binding FilterDateFromValue}" FontSize="12"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="До:" FontSize="11" TextColor="{StaticResource Gray500}"/>
+                            <DatePicker Date="{Binding FilterDateToValue}" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+                    <!-- Сортировка -->
+                    <Label Text="Сортировка" FontAttributes="Bold" FontSize="13" 
+                           TextColor="{StaticResource PrimaryDark}"/>
+                    <Picker ItemsSource="{Binding SortOptions}"
+                            SelectedItem="{Binding SelectedSortOption}"
+                            Title="Сортировать по..."/>
+
+                    <!-- Кнопка сброса -->
+                    <Button Text="Сбросить все фильтры"
+                            Command="{Binding ResetFiltersCommand}"
+                            BackgroundColor="{StaticResource Gray400}"
+                            TextColor="White"
+                            FontSize="13" CornerRadius="12"/>
+                </VerticalStackLayout>
+            </Frame>
+        </ScrollView>
+
+        <!-- ===== Список пассажиров ===== -->
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Passengers}"
+                        EmptyView="Пассажиры не найдены">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Удалить"
+                                           BackgroundColor="{StaticResource DangerColor}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainPageViewModel}}, Path=DeletePassengerCommand}"
+                                           CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame Margin="0,0,0,8" Padding="12" CornerRadius="12" 
+                               BackgroundColor="White" BorderColor="{StaticResource Gray100}" 
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="44, *, Auto, Auto" ColumnSpacing="10">
+
+                                <!-- Номер -->
+                                <Frame Grid.Column="0" BackgroundColor="{StaticResource Secondary}" 
+                                       CornerRadius="22" WidthRequest="44" HeightRequest="44" 
+                                       Padding="0" HasShadow="False" BorderColor="Transparent">
+                                    <Label Text="{Binding Id, StringFormat='#{0}'}"
+                                           FontSize="13" FontAttributes="Bold"
+                                           TextColor="{StaticResource PrimaryDark}"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Frame>
+
+                                <!-- Информация -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" 
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="{StaticResource Gray900}"/>
+                                    <HorizontalStackLayout Spacing="12">
+                                        <Label Text="{Binding FlightNumber, StringFormat='Рейс: {0}'}" 
+                                               FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                        <Label Text="{Binding SeatNumber, StringFormat='Место: {0}'}" 
+                                               FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding ServiceClass}" FontSize="11" 
+                                               TextColor="{StaticResource Primary}" FontAttributes="Italic"/>
+                                        <Label Text="{Binding FlightDate, StringFormat='{0:dd.MM.yyyy}'}" 
+                                               FontSize="11" TextColor="{StaticResource Gray400}"/>
+                                        <Label Text="Багаж" FontSize="11" 
+                                               IsVisible="{Binding HasBaggage}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Статус -->
+                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" WidthRequest="55">
+                                    <CheckBox IsChecked="{Binding IsBoarded}"
+                                              CheckedChanged="OnBoardingStatusChanged"
+                                              HorizontalOptions="Center"/>
+                                    <Label Text="На борту" FontSize="9" 
+                                           HorizontalOptions="Center"
+                                           TextColor="{StaticResource Gray500}"/>
+                                </VerticalStackLayout>
+
+                                <!-- Кнопка редактирования -->
+                                <Button Grid.Column="3"
+                                        Text="Редактировать"
+                                        FontSize="16"
+                                        WidthRequest="44" HeightRequest="44"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        TextColor="White"
+                                        CornerRadius="22"
+                                        VerticalOptions="Center"
+                                        Padding="0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainPageViewModel}}, Path=EditPassengerCommand}"
+                                        CommandParameter="{Binding .}"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="4" 
+                           IsRunning="{Binding IsLoading}" 
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"/>
+
+        <!-- ===== Кнопка обновления ===== -->
+        <Button Grid.Row="5" 
+                Text="Обновить список"
+                Command="{Binding LoadPassengersCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                FontSize="15"
+                CornerRadius="12"/>
+    </Grid>
+</ContentPage>
